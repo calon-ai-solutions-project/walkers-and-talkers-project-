@@ -38,9 +38,17 @@ function headline(r: CheckInResult): { emoji: string; title: string; body: strin
     case "already":
       return { emoji: "✅", title: `You're all set${name}`, body: "You're already checked in today. Good to see you." };
     case "no_session":
-      return { emoji: "📅", title: "No walk today", body: "There isn't a walk scheduled today. See you next time!" };
+      return {
+        emoji: "✅",
+        title: "Your card's working fine",
+        body: "Nothing to do — there's no walk on right now. Tip: keep your card apart from your phone (in a wallet or purse, not your phone case) and this won't pop up.",
+      };
     case "cancelled":
-      return { emoji: "🌧️", title: "Today's walk is off", body: "This week's walk has been cancelled. Nothing to do today." };
+      return {
+        emoji: "✅",
+        title: "Your card's working fine",
+        body: "Today's walk has been cancelled, so there's nothing to do. Tip: keep your card apart from your phone to stop this appearing.",
+      };
     case "not_open":
       return { emoji: "⏳", title: "Check-in opens soon", body: "Please ask a volunteer to open check-in, then tap again." };
     case "inactive_card":
